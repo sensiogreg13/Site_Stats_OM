@@ -1,0 +1,74 @@
+name: Mise à jour OM & Déploiement GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Mise à jour automatique toutes les 6 heures (UTC)
+    - cron: "0 */6 * * *"
+    # Mises à jour supplémentaires les jeudis (Europa League) et dimanches (Ligue 1) soir
+    - cron: "30 22 * * 0,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-om-2026-2027"
+  cancel-in-progress: false
+
+jobs:
+  update-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installation de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Récupération des données (lephoceen.fr & transfermarkt.fr)
+        run: node scripts/update-data.mjs
+        continue-on-error: true
+
+      - name: Sauvegarde des données mises à jour dans le dépôt
+        continue-on-error: true
+        run: |
+          if ! git diff --quiet data.json data.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data.json data.js
+            git commit -m "chore: mise à jour automatique des données OM 2026-2027 [skip ci]"
+            git push
+          else
+            echo "Aucun changement dans data.json / data.js."
+          fi
+
+      - name: Préparation du dossier statique pour GitHub Pages
+        run: |
+          mkdir -p _site
+          cp index.html data.js data.json _site/
+          touch _site/.nojekyll
+
+      - name: Configuration de GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload de l'artefact GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: update-and-build
+    steps:
+      - name: Déploiement sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

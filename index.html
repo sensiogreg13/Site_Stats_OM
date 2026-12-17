@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OM — Saison 2026-2027 | Résultats &amp; Calendrier (Le Phocéen)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --om-blue: #2FAEE0;
+      --om-blue-dark: #0088C6;
+      --om-navy: #07172E;
+      --om-navy-mid: #0F294A;
+      --om-gold: #D4AF37;
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --win: #10B981;
+      --win-bg: #ECFDF5;
+      --win-text: #047857;
+      --draw: #F59E0B;
+      --draw-bg: #FFFBEB;
+      --draw-text: #B45309;
+      --loss: #EF4444;
+      --loss-bg: #FEF2F2;
+      --loss-text: #B91C1C;
+      --shadow-sm: 0 1px 2px rgba(7, 23, 46, 0.05);
+      --shadow-md: 0 6px 20px rgba(7, 23, 46, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* HERO */
+    .hero {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(47, 174, 224, 0.28), transparent 44%),
+        radial-gradient(circle at 12% 85%, rgba(212, 175, 55, 0.12), transparent 36%),
+        linear-gradient(135deg, #061224 0%, #0B213E 55%, #0F3057 100%);
+      color: #FFFFFF;
+      padding: 28px 20px 36px;
+      border-bottom: 3px solid var(--om-blue);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-crest {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(47, 174, 224, 0.45);
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+
+    .brand-crest img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .brand h1 {
+      font-family: 'Outfit', 'Inter', sans-serif;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand h1 span {
+      color: var(--om-blue);
+    }
+
+    .brand-sub {
+      color: #B9CDE6;
+      font-size: 0.9rem;
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub a {
+      color: #7DD3FC;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .brand-sub a:hover { text-decoration: underline; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(47, 174, 224, 0.18);
+      color: #FFFFFF;
+      border: 1px solid rgba(47, 174, 224, 0.55);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-refresh:hover {
+      background: var(--om-blue);
+      border-color: var(--om-blue);
+      color: #061224;
+    }
+
+    .btn-refresh:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-refresh svg { width: 16px; height: 16px; }
+    .spinning { animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .updated-pill {
+      font-size: 0.78rem;
+      color: #B9CDE6;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* NEXT MATCH SPOTLIGHT */
+    .spotlight {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .spotlight-tag {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .spotlight-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--om-blue);
+    }
+
+    .spotlight-comp {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    .spotlight-match {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .spotlight-team {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .spotlight-team img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.92);
+      border-radius: 50%;
+      padding: 4px;
+    }
+
+    .spotlight-vs {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #93C5FD;
+      background: rgba(47, 174, 224, 0.2);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .spotlight-meta {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .spotlight-date {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .spotlight-countdown {
+      font-size: 0.82rem;
+      color: #7DD3FC;
+      font-weight: 600;
+    }
+
+    .spotlight-tv {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      background: rgba(255,255,255,0.1);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .spotlight-tv img {
+      height: 15px;
+      width: auto;
+      border-radius: 3px;
+    }
+
+    /* MAIN */
+    .main {
+      padding: 24px 20px 56px;
+    }
+
+    .toast {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      border: 1px solid #BAE6FD;
+      background: #F0F9FF;
+      color: #0369A1;
+    }
+
+    .toast.show { display: block; }
+    .toast.error { border-color: #FECACA; background: #FEF2F2; color: #B91C1C; }
+    .toast.success { border-color: #A7F3D0; background: #ECFDF5; color: #047857; }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--om-navy);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-badges {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: default;
+    }
+
+    .form-pill.win { background: var(--win-bg); color: var(--win-text); border: 1px solid #A7F3D0; }
+    .form-pill.draw { background: var(--draw-bg); color: var(--draw-text); border: 1px solid #FDE68A; }
+    .form-pill.loss { background: var(--loss-bg); color: var(--loss-text); border: 1px solid #FECACA; }
+
+    .kpi-clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .kpi-clickable:hover {
+      border-color: var(--om-blue);
+      transform: translateY(-1px);
+    }
+
+    /* CONTROLS BAR */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--om-navy);
+      color: #FFFFFF;
+    }
+
+    .tab-count {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(47, 174, 224, 0.28);
+      color: #7DD3FC;
+    }
+
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--om-blue);
+      color: var(--om-navy);
+    }
+
+    .filter-pill.active {
+      background: var(--om-blue);
+      border-color: var(--om-blue);
+      color: #FFFFFF;
+    }
+
+    .filter-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select-input, .search-input {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .select-input:focus, .search-input:focus {
+      border-color: var(--om-blue);
+      background: #FFFFFF;
+    }
+
+    .search-input { min-width: 190px; }
+
+    /* SECTIONS */
+    .section-block {
+      margin-bottom: 30px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--om-navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--om-blue);
+    }
+
+    .section-dot.results { background: var(--om-navy); }
+
+    .sort-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .sort-btn:hover { border-color: var(--om-blue); }
+
+    .month-group {
+      margin-bottom: 18px;
+    }
+
+    .month-heading {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .month-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* MATCH LIST */
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--om-blue);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 155px 110px 1fr 140px 104px;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .match-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .match-card.win { border-left-color: var(--win); }
+    .match-card.draw { border-left-color: var(--draw); }
+    .match-card.loss { border-left-color: var(--loss); }
+    .match-card.marquee {
+      background: linear-gradient(90deg, #FFFFFF 0%, #F0F9FF 100%);
+      border-color: #BAE6FD;
+      border-left-color: var(--om-gold);
+    }
+
+    .comp-cell {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .comp-badge {
+      min-width: 34px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 7px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .comp-badge.ligue-1 { background: #E0F2FE; color: #0369A1; }
+    .comp-badge.europe { background: #FFF7ED; color: #C2410C; }
+    .comp-badge.coupe-de-france { background: #EEF2FF; color: #4338CA; }
+    .comp-badge.amicaux { background: #F1F5F9; color: #475569; }
+
+    .comp-name {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .date-cell {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .date-main {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .date-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .fixture-cell {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .team-side {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .team-side.home { justify-content: flex-end; text-align: right; }
+    .team-side.away { justify-content: flex-start; text-align: left; }
+    .team-side.is-om { font-weight: 800; color: var(--om-navy); }
+
+    .team-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .fixture-dash {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #94A3B8;
+    }
+
+    .tv-cell {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tv-cell img {
+      height: 16px;
+      width: auto;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .score-cell {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 86px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .score-pill.win { background: var(--win-bg); color: var(--win-text); border: 1px solid #A7F3D0; }
+    .score-pill.draw { background: var(--draw-bg); color: var(--draw-text); border: 1px solid #FDE68A; }
+    .score-pill.loss { background: var(--loss-bg); color: var(--loss-text); border: 1px solid #FECACA; }
+    .score-pill.upcoming {
+      background: #F0F9FF;
+      color: #0369A1;
+      border: 1px solid #BAE6FD;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .result-letter {
+      font-size: 0.7rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* STANDINGS TABLE */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table.standings {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.standings th {
+      background: #F8FAFC;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 12px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.standings th:nth-child(2),
+    table.standings td:nth-child(2) { text-align: left; }
+
+    table.standings td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    table.standings tr.is-om {
+      background: #E0F4FC;
+      font-weight: 700;
+    }
+
+    table.standings tr.is-om td:first-child {
+      border-left: 4px solid var(--om-blue);
+    }
+
+    .rank-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #F1F5F9;
+      color: #334155;
+    }
+
+    .rank-ldc { background: #DBEAFE; color: #1D4ED8; }
+    .rank-eu { background: #FFEDD5; color: #C2410C; }
+    .rank-rel { background: #FEE2E2; color: #B91C1C; }
+
+    .club-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .club-cell img { width: 22px; height: 22px; object-fit: contain; }
+
+    .table-legend {
+      padding: 12px 16px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+    /* PLAYERS (BUTEURS & PASSEURS) */
+    .players-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .leaders-spotlight {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .leader-card {
+      background: linear-gradient(135deg, #07172E 0%, #0F2D52 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(47, 174, 224, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .leader-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 92% 20%, rgba(47, 174, 224, 0.25), transparent 55%);
+      pointer-events: none;
+    }
+
+    .leader-card.assists-leader {
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .leader-card.assists-leader::after {
+      background: radial-gradient(circle at 92% 20%, rgba(212, 175, 55, 0.22), transparent 55%);
+    }
+
+    .leader-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .leader-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: top center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(47, 174, 224, 0.7);
+      flex-shrink: 0;
+    }
+
+    .leader-card.assists-leader .leader-avatar {
+      border-color: rgba(212, 175, 55, 0.75);
+    }
+
+    .leader-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--om-blue);
+      margin-bottom: 3px;
+    }
+
+    .leader-card.assists-leader .leader-kicker {
+      color: #FCD34D;
+    }
+
+    .leader-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .leader-meta {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .leader-stat {
+      text-align: right;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .leader-big {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .leader-unit {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93C5FD;
+      margin-top: 4px;
+    }
+
+    .leader-card.assists-leader .leader-unit { color: #FDE68A; }
+
+    .boards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .board-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .board-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--om-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .board-total {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .board-total.assists {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .player-row {
+      display: grid;
+      grid-template-columns: 28px 42px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid #EEF2F7;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .player-row:hover {
+      border-color: #BAE6FD;
+      background: #FFFFFF;
+    }
+
+    .player-rank {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    .player-rank.top-1 { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+    .player-rank.top-2 { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; }
+    .player-rank.top-3 { background: #FFEDD5; color: #C2410C; border: 1px solid #FDBA74; }
+
+    .player-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      background: #E2E8F0;
+      border: 1px solid var(--border);
+    }
+
+    .player-info {
+      min-width: 0;
+    }
+
+    .player-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--om-navy);
+    }
+
+    .player-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--om-blue-dark);
+      background: #E0F2FE;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .player-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stat-bar-track {
+      margin-top: 6px;
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0088C6, #2FAEE0);
+    }
+
+    .stat-bar-fill.assists {
+      background: linear-gradient(90deg, #D97706, #F59E0B);
+    }
+
+    .player-metric {
+      text-align: right;
+    }
+
+    .player-metric-main {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--om-navy);
+      line-height: 1;
+    }
+
+    .player-metric-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .flag-mini {
+      width: 16px;
+      height: 12px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      flex-shrink: 0;
+    }
+
+    .ga-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      background: #E0F4FC;
+      color: #0369A1;
+    }
+
+    /* MARKET VALUES TAB */
+    .mv-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .delta-pill.up { background: var(--win-bg); color: var(--win-text); border: 1px solid #A7F3D0; }
+    .delta-pill.down { background: var(--loss-bg); color: var(--loss-text); border: 1px solid #FECACA; }
+    .delta-pill.same { background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0; }
+
+    .mv-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      min-width: 112px;
+    }
+
+    .mv-bar-track {
+      width: 100%;
+      max-width: 110px;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .mv-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0088C6, #2FAEE0);
+    }
+
+    .mv-link {
+      color: var(--om-navy);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .mv-link:hover {
+      color: var(--om-blue-dark);
+      text-decoration: underline;
+    }
+
+    .evo-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid #EEF2F7;
+    }
+
+    .evo-row:hover {
+      border-color: #BAE6FD;
+      background: #FFFFFF;
+    }
+
+    .evo-values {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .evo-values strong {
+      color: var(--om-navy);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    footer a { color: var(--om-blue-dark); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .kpi-grid, .mv-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .leaders-spotlight, .boards-grid { grid-template-columns: 1fr; }
+      .spotlight { grid-template-columns: 1fr; text-align: center; gap: 14px; }
+      .spotlight-meta { align-items: center; text-align: center; }
+      .match-card {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "comp score"
+          "fixture fixture"
+          "date tv";
+        gap: 8px 12px;
+      }
+      .comp-cell { grid-area: comp; }
+      .score-cell { grid-area: score; }
+      .fixture-cell { grid-area: fixture; padding: 4px 0; }
+      .date-cell { grid-area: date; flex-direction: row; gap: 8px; align-items: baseline; }
+      .tv-cell { grid-area: tv; }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid, .mv-kpi-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+      .team-side { font-size: 0.86rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-crest">
+            <img src="https://static.lephoceen.net/images/team/logo/1.png" alt="Logo OM" />
+          </div>
+          <div>
+            <h1>Olympique de Marseille <span>2026–2027</span></h1>
+            <p class="brand-sub">
+              Résultats de la saison en cours &amp; calendrier à venir
+              <span>•</span>
+              Source : <a href="https://www.lephoceen.fr/agenda" target="_blank" rel="noopener">lephoceen.fr</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <span class="updated-pill tabular" id="updatedAtPill">Mise à jour : —</span>
+          <button type="button" class="btn-refresh" id="refreshBtn">
+            <svg id="refreshIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+            <span id="refreshLabel">Actualiser depuis lephoceen.fr</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="spotlight" id="nextMatchSpotlight" style="display:none;"></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="toast" id="statusToast" role="status"></div>
+
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <section class="controls-panel">
+        <div class="tabs-row">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="overview">
+              Vue globale
+            </button>
+            <button class="tab-btn" data-tab="results">
+              Résultats <span class="tab-count tabular" id="countResults">0</span>
+            </button>
+            <button class="tab-btn" data-tab="upcoming">
+              Calendrier à venir <span class="tab-count tabular" id="countUpcoming">0</span>
+            </button>
+            <button class="tab-btn" data-tab="players">
+              Buteurs &amp; Passeurs <span class="tab-count tabular" id="countDecisive">0</span>
+            </button>
+            <button class="tab-btn" data-tab="values">
+              Valeurs effectif <span class="tab-count tabular" id="totalSquadValueBadge">—</span>
+            </button>
+            <button class="tab-btn" data-tab="standings">
+              Classement Ligue 1
+            </button>
+          </div>
+
+          <div class="filter-tools" id="matchTools">
+            <select class="select-input" id="venueFilter" aria-label="Filtrer par lieu">
+              <option value="all">Domicile &amp; Extérieur</option>
+              <option value="home">Domicile (Vélodrome)</option>
+              <option value="away">Extérieur</option>
+            </select>
+            <select class="select-input" id="outcomeFilter" aria-label="Filtrer par résultat">
+              <option value="all">Tous les bilans</option>
+              <option value="win">Victoires uniquement</option>
+              <option value="draw">Nuls uniquement</option>
+              <option value="loss">Défaites uniquement</option>
+            </select>
+            <input type="search" class="search-input" id="searchInput" placeholder="Rechercher un adversaire..." />
+          </div>
+        </div>
+
+        <div class="filters-row" id="competitionRow">
+          <div class="pill-group" id="compPills">
+            <button class="filter-pill active" data-comp="all">Toutes compétitions</button>
+            <button class="filter-pill" data-comp="official">Officiels (hors amicaux)</button>
+            <button class="filter-pill" data-comp="ligue-1">Ligue 1</button>
+            <button class="filter-pill" data-comp="europe">Europa League</button>
+            <button class="filter-pill" data-comp="coupe-de-france">Coupe de France</button>
+            <button class="filter-pill" data-comp="amicaux">Matchs amicaux</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="contentRoot"></div>
+    </div>
+  </main>
+
+  <footer>
+    Données récupérées depuis <a href="https://www.lephoceen.fr/agenda" target="_blank" rel="noopener">Le Phocéen (Agenda OM &amp; Effectif)</a>,
+    <a href="https://www.lephoceen.fr/classement/ligue-1" target="_blank" rel="noopener">Classement Ligue 1</a>
+    et <a href="https://www.transfermarkt.fr/olympique-marseille/leistungsdaten/verein/244/plus/1?reldata=%262026" target="_blank" rel="noopener">Transfermarkt (Statistiques 2026–2027)</a>.
+    Les horaires et diffuseurs TV des matchs à venir sont susceptibles d’évoluer.
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const MONTH_NAMES = {
+      '01': 'Janvier', '02': 'Février', '03': 'Mars', '04': 'Avril',
+      '05': 'Mai', '06': 'Juin', '07': 'Juillet', '08': 'Août',
+      '09': 'Septembre', '10': 'Octobre', '11': 'Novembre', '12': 'Décembre'
+    };
+
+    const state = {
+      data: window.OM_SEASON_DATA || { matches: [], standings: [], playerStats: { all: [], ligue1: [], europe: [] }, marketValues: [] },
+      tab: 'overview',
+      competition: 'all',
+      venue: 'all',
+      outcome: 'all',
+      search: '',
+      resultsNewestFirst: true,
+      playerComp: 'all',
+      showAllSquad: false,
+      mvGroup: 'all',
+      mvTrend: 'all',
+      mvSort: 'value_desc'
+    };
+
+    let countdownTimer = null;
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function formatMonthTitle(ym) {
+      const [y, m] = ym.split('-');
+      return `${MONTH_NAMES[m] || m} ${y}`;
+    }
+
+    function formatUpdatedAt(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString('fr-FR', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('statusToast');
+      el.textContent = msg;
+      el.className = `toast show ${type}`;
+    }
+
+    function filterMatches(list, includeOutcome = true) {
+      const q = state.search.trim().toLowerCase();
+      return list.filter(m => {
+        if (state.competition === 'official' && m.competitionSlug === 'amicaux') return false;
+        if (state.competition !== 'all' && state.competition !== 'official' && m.competitionSlug !== state.competition) return false;
+        if (state.venue === 'home' && !m.isHomeOM) return false;
+        if (state.venue === 'away' && m.isHomeOM) return false;
+        if (includeOutcome && state.outcome !== 'all' && m.isPlayed && m.omResult !== state.outcome) return false;
+        if (q) {
+          const hay = `${m.fixture} ${m.competition} ${m.tv} ${m.dateLabel}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function isMarqueeMatch(m) {
+      if (m.isPlayed) return false;
+      const opp = (m.isHomeOM ? m.awayTeam : m.homeTeam).toLowerCase();
+      return ['paris', 'lyon', 'monaco', 'nice', 'lille', 'celta vigo', 'celtic', 'anderlecht'].some(k => opp.includes(k));
+    }
+
+    function renderSpotlight() {
+      const el = document.getElementById('nextMatchSpotlight');
+      const upcoming = (state.data.matches || []).filter(m => !m.isPlayed);
+      if (!upcoming.length) {
+        el.style.display = 'none';
+        return;
+      }
+      const next = upcoming[0];
+      const badgeTxt = next.competitionSlug === 'ligue-1' && /^\d+$/.test(next.badge)
+        ? `${next.competition} • J${next.badge}`
+        : next.competition;
+
+      el.style.display = 'grid';
+      el.innerHTML = `
+        <div class="spotlight-tag">
+          <span class="spotlight-kicker">Prochain match</span>
+          <span class="spotlight-comp">${esc(badgeTxt)}</span>
+        </div>
+        <div class="spotlight-match">
+          <div class="spotlight-team">
+            ${next.homeLogo ? `<img src="${esc(next.homeLogo)}" alt="${esc(next.homeTeam)}" />` : ''}
+            <span>${esc(next.homeTeam)}</span>
+          </div>
+          <span class="spotlight-vs">VS</span>
+          <div class="spotlight-team">
+            <span>${esc(next.awayTeam)}</span>
+            ${next.awayLogo ? `<img src="${esc(next.awayLogo)}" alt="${esc(next.awayTeam)}" />` : ''}
+          </div>
+        </div>
+        <div class="spotlight-meta">
+          <div class="spotlight-date tabular">${esc(next.day)} ${esc(next.dateLabel)} • ${esc(next.time)}</div>
+          <div class="spotlight-countdown tabular" id="spotlightCountdown">Calcul du compte à rebours…</div>
+          ${next.tv ? `<div class="spotlight-tv">${next.tvLogo ? `<img src="${esc(next.tvLogo)}" alt="" />` : ''}<span>${esc(next.tv)}</span></div>` : ''}
+        </div>
+      `;
+
+      if (countdownTimer) clearInterval(countdownTimer);
+      const updateCountdown = () => {
+        const targetEl = document.getElementById('spotlightCountdown');
+        if (!targetEl || !next.isoDate) return;
+        const diff = new Date(next.isoDate).getTime() - Date.now();
+        if (diff <= 0) {
+          targetEl.textContent = 'Coup d’envoi imminent ou en cours';
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        targetEl.textContent = `Dans ${days}j ${hours}h ${mins}min`;
+      };
+      updateCountdown();
+      countdownTimer = setInterval(updateCountdown, 30000);
+    }
+
+    function renderKPIs() {
+      const filtered = filterMatches(state.data.matches || [], false);
+      const played = filtered.filter(m => m.isPlayed);
+      const upcoming = filtered.filter(m => !m.isPlayed);
+
+      let wins = 0, draws = 0, losses = 0, gf = 0, ga = 0;
+      for (const m of played) {
+        if (m.omResult === 'win') wins++;
+        else if (m.omResult === 'draw') draws++;
+        else if (m.omResult === 'loss') losses++;
+        if (typeof m.homeScore === 'number' && typeof m.awayScore === 'number') {
+          gf += m.isHomeOM ? m.homeScore : m.awayScore;
+          ga += m.isHomeOM ? m.awayScore : m.homeScore;
+        }
+      }
+
+      const diff = gf - ga;
+      const diffStr = diff > 0 ? `+${diff}` : `${diff}`;
+      const winRate = played.length ? Math.round((wins / played.length) * 100) : 0;
+      const last5 = played.slice(-5);
+
+      const omRow = (state.data.standings || []).find(r => r.isOM);
+      const rankHtml = omRow
+        ? `<div class="kpi-value tabular">${omRow.rank}<sup>e</sup> <span style="font-size:1rem;color:#2FAEE0;font-weight:700;">${omRow.points} pts</span></div>
+           <div class="kpi-sub tabular">${omRow.played} J • ${omRow.won}G ${omRow.drawn}N ${omRow.lost}P • Diff ${esc(omRow.gd)}</div>`
+        : `<div class="kpi-value">—</div><div class="kpi-sub">Indisponible</div>`;
+
+      const last5Html = last5.length
+        ? last5.map(m => {
+            const letter = m.omResult === 'win' ? 'V' : (m.omResult === 'draw' ? 'N' : 'D');
+            return `<span class="form-pill ${m.omResult}" title="${esc(m.dateLabel)} • ${esc(m.fixture)} (${esc(m.score)})">${letter}</span>`;
+          }).join('')
+        : '<span style="font-size:0.84rem;color:#64748B;">Aucun match joué</span>';
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <article class="kpi-card">
+          <div class="kpi-label">Bilan (${played.length} joués)</div>
+          <div class="kpi-value tabular">${wins}V <span style="color:#94A3B8;font-weight:600;">•</span> ${draws}N <span style="color:#94A3B8;font-weight:600;">•</span> ${losses}D</div>
+          <div class="kpi-sub tabular">${winRate}% de victoires • ${upcoming.length} match${upcoming.length > 1 ? 's' : ''} à venir</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Buts marqués / encaissés</div>
+          <div class="kpi-value tabular">${gf} <span style="font-size:1.1rem;color:#94A3B8;">/</span> ${ga} <span style="font-size:1rem;color:${diff >= 0 ? '#047857' : '#B91C1C'};">(${diffStr})</span></div>
+          <div class="kpi-sub tabular">${played.length ? (gf / played.length).toFixed(2) : '0.00'} but/match marqué</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Forme récente (5 derniers)</div>
+          <div class="form-badges">${last5Html}</div>
+          <div class="kpi-sub">Survolez un badge pour voir le score</div>
+        </article>
+        <article class="kpi-card kpi-clickable" id="goStandingsCard" title="Voir le classement complet">
+          <div class="kpi-label">Classement Ligue 1 ↗</div>
+          ${rankHtml}
+        </article>
+      `;
+
+      const jumpCard = document.getElementById('goStandingsCard');
+      if (jumpCard) {
+        jumpCard.addEventListener('click', () => {
+          state.tab = 'standings';
+          render();
+        });
+      }
+    }
+
+    function renderMatchCard(m) {
+      const badgeLabel = m.competitionSlug === 'ligue-1' && /^\d+$/.test(m.badge)
+        ? `J${m.badge}`
+        : (m.badge || m.competition.slice(0, 3).toUpperCase());
+
+      const marquee = isMarqueeMatch(m) ? ' marquee' : '';
+      const resultLetter = m.omResult === 'win' ? 'V' : (m.omResult === 'draw' ? 'N' : (m.omResult === 'loss' ? 'D' : ''));
+      const scoreHtml = m.isPlayed
+        ? `<span class="score-pill ${m.omResult} tabular">${esc(m.score)} <span class="result-letter">${resultLetter}</span></span>`
+        : `<span class="score-pill upcoming">À venir</span>`;
+
+      const dayClean = m.day ? m.day.charAt(0).toUpperCase() + m.day.slice(1).toLowerCase() : '';
+      const homeOM = m.isHomeOM ? ' is-om' : '';
+      const awayOM = !m.isHomeOM ? ' is-om' : '';
+
+      return `
+        <article class="match-card ${m.omResult}${marquee}">
+          <div class="comp-cell">
+            <span class="comp-badge ${esc(m.competitionSlug)} tabular">${esc(badgeLabel)}</span>
+            <span class="comp-name" title="${esc(m.competition)}">${esc(m.competition)}</span>
+          </div>
+          <div class="date-cell">
+            <span class="date-main tabular">${esc(m.dateLabel)} • ${esc(m.time)}</span>
+            <span class="date-sub">${esc(dayClean)}</span>
+          </div>
+          <div class="fixture-cell">
+            <div class="team-side home${homeOM}">
+              <span class="team-name">${esc(m.homeTeam)}</span>
+              ${m.homeLogo ? `<img class="team-logo" src="${esc(m.homeLogo)}" alt="${esc(m.homeTeam)}" loading="lazy" />` : ''}
+            </div>
+            <span class="fixture-dash">–</span>
+            <div class="team-side away${awayOM}">
+              ${m.awayLogo ? `<img class="team-logo" src="${esc(m.awayLogo)}" alt="${esc(m.awayTeam)}" loading="lazy" />` : ''}
+              <span class="team-name">${esc(m.awayTeam)}</span>
+            </div>
+          </div>
+          <div class="tv-cell" title="${esc(m.tv)}">
+            ${m.tvLogo ? `<img src="${esc(m.tvLogo)}" alt="" loading="lazy" />` : ''}
+            <span>${esc(m.tv || '—')}</span>
+          </div>
+          <div class="score-cell">${scoreHtml}</div>
+        </article>
+      `;
+    }
+
+    function renderGroupedByMonth(matches) {
+      if (!matches.length) {
+        return `<div class="empty-state">Aucun match ne correspond aux filtres sélectionnés.</div>`;
+      }
+      const groups = new Map();
+      for (const m of matches) {
+        if (!groups.has(m.month)) groups.set(m.month, []);
+        groups.get(m.month).push(m);
+      }
+      let html = '';
+      for (const [ym, items] of groups.entries()) {
+        html += `
+          <div class="month-group">
+            <div class="month-heading">${esc(formatMonthTitle(ym))} (${items.length})</div>
+            <div class="match-list">
+              ${items.map(renderMatchCard).join('')}
+            </div>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function renderStandings() {
+      const rows = state.data.standings || [];
+      if (!rows.length) {
+        return `<div class="empty-state">Classement Ligue 1 non disponible.</div>`;
+      }
+      return `
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title"><span class="section-dot"></span>Classement Ligue 1 — Saison 2026–2027</h2>
+          </div>
+          <div class="table-card">
+            <div class="table-wrap">
+              <table class="standings tabular">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Club</th>
+                    <th>Pts</th>
+                    <th>J</th>
+                    <th>G</th>
+                    <th>N</th>
+                    <th>P</th>
+                    <th>BP</th>
+                    <th>BC</th>
+                    <th>Diff</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(r => {
+                    const rankClass = r.rank <= 4 ? 'rank-ldc' : (r.rank <= 6 ? 'rank-eu' : (r.rank >= 16 ? 'rank-rel' : ''));
+                    return `
+                      <tr class="${r.isOM ? 'is-om' : ''}">
+                        <td><span class="rank-badge ${rankClass}">${r.rank}</span></td>
+                        <td>
+                          <div class="club-cell">
+                            ${r.logo ? `<img src="${esc(r.logo)}" alt="${esc(r.club)}" loading="lazy" />` : ''}
+                            <span>${esc(r.club)}</span>
+                          </div>
+                        </td>
+                        <td><strong>${r.points}</strong></td>
+                        <td>${r.played}</td>
+                        <td>${r.won}</td>
+                        <td>${r.drawn}</td>
+                        <td>${r.lost}</td>
+                        <td>${r.gf}</td>
+                        <td>${r.ga}</td>
+                        <td>${esc(r.gd)}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="table-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#DBEAFE;border:1px solid #93C5FD;"></span>Top 4 — Ligue des Champions</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#FFEDD5;border:1px solid #FDBA74;"></span>5e–6e — Coupes d'Europe</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#FEE2E2;border:1px solid #FCA5A5;"></span>16e–18e — Barrage / Relégation</span>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function getActivePlayers() {
+      const ps = state.data.playerStats || {};
+      const list = Array.isArray(ps[state.playerComp]) ? ps[state.playerComp] : (Array.isArray(ps.all) ? ps.all : []);
+      const q = state.search.trim().toLowerCase();
+      if (!q) return list;
+      return list.filter(p => `${p.name} ${p.position} ${p.group} ${p.nationality} #${p.number}`.toLowerCase().includes(q));
+    }
+
+    function renderPlayersTab() {
+      const players = getActivePlayers();
+      const scorers = players
+        .filter(p => p.goals > 0)
+        .sort((a, b) => b.goals - a.goals || b.assists - a.assists || a.minutes - b.minutes);
+      const assisters = players
+        .filter(p => p.assists > 0)
+        .sort((a, b) => b.assists - a.assists || b.goals - a.goals || a.minutes - b.minutes);
+
+      const totalGoals = scorers.reduce((acc, p) => acc + p.goals, 0);
+      const totalAssists = assisters.reduce((acc, p) => acc + p.assists, 0);
+      const topScorer = scorers[0];
+      const topAssister = assisters[0];
+      const maxGoals = topScorer ? topScorer.goals : 1;
+      const maxAssists = topAssister ? topAssister.assists : 1;
+
+      const compLabels = {
+        all: 'Toutes compétitions (officiels)',
+        ligue1: 'Ligue 1',
+        europe: 'Europa League'
+      };
+
+      const renderLeader = (player, isAssists) => {
+        if (!player) {
+          return `
+            <article class="leader-card ${isAssists ? 'assists-leader' : ''}">
+              <div class="leader-left">
+                <div>
+                  <div class="leader-kicker">${isAssists ? 'Meilleur passeur' : 'Meilleur buteur'}</div>
+                  <div class="leader-name">Aucune donnée</div>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+        const val = isAssists ? player.assists : player.goals;
+        const perMin = val > 0 && player.minutes > 0 ? Math.round(player.minutes / val) : null;
+        return `
+          <article class="leader-card ${isAssists ? 'assists-leader' : ''}">
+            <div class="leader-left">
+              ${player.photo ? `<img class="leader-avatar" src="${esc(player.photo)}" alt="${esc(player.name)}" />` : ''}
+              <div>
+                <div class="leader-kicker">${isAssists ? 'Meilleur passeur' : 'Meilleur buteur'} • ${esc(compLabels[state.playerComp])}</div>
+                <div class="leader-name">${esc(player.name)}</div>
+                <div class="leader-meta tabular">
+                  ${player.number ? `<span>#${esc(player.number)}</span>` : ''}
+                  <span>${esc(player.position)}</span>
+                  <span>• ${player.matches} matchs</span>
+                  ${perMin ? `<span>• 1 / ${perMin} min</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="leader-stat">
+              <div class="leader-big tabular">${val}</div>
+              <div class="leader-unit">${isAssists ? (val > 1 ? 'Passes D.' : 'Passe D.') : (val > 1 ? 'Buts' : 'But')}</div>
+            </div>
+          </article>
+        `;
+      };
+
+      const renderRankList = (list, isAssists, maxVal) => {
+        if (!list.length) {
+          return `<div class="empty-state" style="padding:20px;">Aucun joueur dans cette catégorie.</div>`;
+        }
+        return `
+          <div class="rank-list">
+            ${list.map((p, idx) => {
+              const rank = idx + 1;
+              const rankClass = rank <= 3 ? `top-${rank}` : '';
+              const val = isAssists ? p.assists : p.goals;
+              const pct = Math.max(8, Math.round((val / maxVal) * 100));
+              const ratio = val > 0 && p.minutes > 0 ? `${Math.round(p.minutes / val)} min / ${isAssists ? 'PD' : 'but'}` : `${p.minutes} min`;
+              return `
+                <div class="player-row">
+                  <span class="player-rank ${rankClass} tabular">${rank}</span>
+                  ${p.photo ? `<img class="player-avatar" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" />` : `<div class="player-avatar"></div>`}
+                  <div class="player-info">
+                    <div class="player-name-line">
+                      ${p.number ? `<span class="player-num tabular">#${esc(p.number)}</span>` : ''}
+                      <span>${esc(p.name)}</span>
+                      ${p.flag ? `<img class="flag-mini" src="${esc(p.flag)}" alt="${esc(p.nationality)}" title="${esc(p.nationality)}" loading="lazy" />` : ''}
+                    </div>
+                    <div class="player-sub tabular">${esc(p.position)} • ${p.matches} M • ${p.minutes.toLocaleString('fr-FR')} min</div>
+                    <div class="stat-bar-track">
+                      <div class="stat-bar-fill ${isAssists ? 'assists' : ''}" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+                  <div class="player-metric">
+                    <div class="player-metric-main tabular">${val}</div>
+                    <div class="player-metric-sub tabular">${esc(ratio)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      };
+
+      const tableRows = (state.showAllSquad ? players : players.filter(p => p.ga > 0))
+        .slice()
+        .sort((a, b) => b.ga - a.ga || b.goals - a.goals || b.assists - a.assists || b.minutes - a.minutes);
+
+      return `
+        <section class="section-block">
+          <div class="players-toolbar">
+            <div class="pill-group" id="playerCompPills">
+              <button class="filter-pill ${state.playerComp === 'all' ? 'active' : ''}" data-pcomp="all">Toutes compétitions</button>
+              <button class="filter-pill ${state.playerComp === 'ligue1' ? 'active' : ''}" data-pcomp="ligue1">Ligue 1</button>
+              <button class="filter-pill ${state.playerComp === 'europe' ? 'active' : ''}" data-pcomp="europe">Europa League</button>
+            </div>
+            <span style="font-size:0.82rem;color:#64748B;">
+              Statistiques officielles 2026–2027 (Transfermarkt &amp; Le Phocéen)
+            </span>
+          </div>
+
+          <div class="leaders-spotlight">
+            ${renderLeader(topScorer, false)}
+            ${renderLeader(topAssister, true)}
+          </div>
+
+          <div class="boards-grid">
+            <div class="board-card">
+              <div class="board-header">
+                <h2 class="board-title">⚽ Meilleurs buteurs</h2>
+                <span class="board-total tabular">${totalGoals} buts</span>
+              </div>
+              ${renderRankList(scorers, false, maxGoals)}
+            </div>
+
+            <div class="board-card">
+              <div class="board-header">
+                <h2 class="board-title">🎯 Meilleurs passeurs</h2>
+                <span class="board-total assists tabular">${totalAssists} passes D.</span>
+              </div>
+              ${renderRankList(assisters, true, maxAssists)}
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title"><span class="section-dot"></span>Joueurs décisifs — Buts + Passes décisives (${tableRows.length})</h2>
+            <button type="button" class="sort-btn" id="toggleSquadBtn">
+              ${state.showAllSquad ? 'Afficher uniquement les joueurs décisifs' : `Afficher tout l’effectif (${players.length})`}
+            </button>
+          </div>
+
+          <div class="table-card">
+            <div class="table-wrap">
+              <table class="standings tabular">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Joueur</th>
+                    <th>Poste</th>
+                    <th>M</th>
+                    <th>Min.</th>
+                    <th>Buts</th>
+                    <th>Passes D.</th>
+                    <th>G + A</th>
+                    <th>Min / G+A</th>
+                    <th>Cartons</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${tableRows.length ? tableRows.map((p, idx) => {
+                    const ratio = p.ga > 0 && p.minutes > 0 ? `${Math.round(p.minutes / p.ga)}'` : '—';
+                    return `
+                      <tr>
+                        <td><span class="rank-badge">${idx + 1}</span></td>
+                        <td>
+                          <div class="club-cell">
+                            ${p.photo ? `<img class="player-avatar" style="width:28px;height:28px;" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" />` : ''}
+                            <span>${esc(p.name)}</span>
+                            ${p.flag ? `<img class="flag-mini" src="${esc(p.flag)}" alt="${esc(p.nationality)}" loading="lazy" />` : ''}
+                          </div>
+                        </td>
+                        <td style="color:#64748B;font-size:0.82rem;">${esc(p.position)}</td>
+                        <td>${p.matches}</td>
+                        <td>${p.minutes.toLocaleString('fr-FR')}'</td>
+                        <td><strong>${p.goals}</strong></td>
+                        <td><strong>${p.assists}</strong></td>
+                        <td><span class="ga-pill">${p.ga}</span></td>
+                        <td style="color:#64748B;">${ratio}</td>
+                        <td style="font-size:0.8rem;">
+                          ${p.yellowCards ? `<span title="Cartons jaunes">🟨 ${p.yellowCards}</span>` : ''}
+                          ${p.redCards ? `<span title="Cartons rouges" style="margin-left:4px;">🟥 ${p.redCards}</span>` : ''}
+                          ${!p.yellowCards && !p.redCards ? '—' : ''}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') : `<tr><td colspan="10" style="padding:24px;color:#64748B;">Aucun joueur trouvé.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function formatEur(val, showSign = false) {
+      if (val === null || val === undefined || isNaN(val)) return '—';
+      const sign = showSign ? (val > 0 ? '+' : (val < 0 ? '−' : '')) : (val < 0 ? '−' : '');
+      const abs = Math.abs(val);
+      if (abs >= 1_000_000) {
+        const m = (abs / 1_000_000).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return `${sign}${m} M€`;
+      }
+      if (abs >= 1_000) {
+        const k = Math.round(abs / 1_000).toLocaleString('fr-FR');
+        return `${sign}${k} k€`;
+      }
+      if (abs === 0) return showSign ? '0 €' : '—';
+      return `${sign}${abs} €`;
+    }
+
+    function formatEurCompact(val) {
+      if (!val) return '—';
+      return `${(val / 1_000_000).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} M€`;
+    }
+
+    function renderMarketValuesTab() {
+      const all = Array.isArray(state.data.marketValues) ? state.data.marketValues : [];
+      if (!all.length) {
+        return `<div class="empty-state">Valeurs marchandes non disponibles. Actualisez les données pour les récupérer depuis Transfermarkt.</div>`;
+      }
+
+      const totalVal = all.reduce((s, p) => s + (p.valueEur || 0), 0);
+      const valuedCount = all.filter(p => (p.valueEur || 0) > 0).length;
+      const avgVal = valuedCount ? Math.round(totalVal / valuedCount) : 0;
+      const netDelta = all.reduce((s, p) => s + (p.deltaEur || 0), 0);
+      const prevTotal = totalVal - netDelta;
+      const netPct = prevTotal > 0 ? ((netDelta / prevTotal) * 100).toFixed(1) : '0.0';
+
+      const risers = all.filter(p => p.trend === 'up').sort((a, b) => b.deltaEur - a.deltaEur || b.deltaPct - a.deltaPct);
+      const fallers = all.filter(p => p.trend === 'down').sort((a, b) => a.deltaEur - b.deltaEur || a.deltaPct - b.deltaPct);
+      const stables = all.filter(p => p.trend === 'same');
+      const topRiserEur = risers[0];
+      const topRiserPct = [...risers].sort((a, b) => b.deltaPct - a.deltaPct)[0];
+
+      const q = state.search.trim().toLowerCase();
+      let filtered = all.filter(p => {
+        if (state.mvGroup !== 'all' && p.group !== state.mvGroup) return false;
+        if (state.mvTrend !== 'all' && p.trend !== state.mvTrend) return false;
+        if (q) {
+          const hay = `${p.name} ${p.position} ${p.group} ${p.nationality} ${p.contract} #${p.number}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered = filtered.slice().sort((a, b) => {
+        switch (state.mvSort) {
+          case 'delta_desc': return (b.deltaEur || 0) - (a.deltaEur || 0) || (b.valueEur || 0) - (a.valueEur || 0);
+          case 'pct_desc': return (b.deltaPct || 0) - (a.deltaPct || 0) || (b.deltaEur || 0) - (a.deltaEur || 0);
+          case 'delta_asc': return (a.deltaEur || 0) - (b.deltaEur || 0) || (b.valueEur || 0) - (a.valueEur || 0);
+          case 'age_asc': return (a.age || 99) - (b.age || 99) || (b.valueEur || 0) - (a.valueEur || 0);
+          case 'contract_asc': return String(a.contract || '9999').slice(-4).localeCompare(String(b.contract || '9999').slice(-4)) || (b.valueEur || 0) - (a.valueEur || 0);
+          default: return (b.valueEur || 0) - (a.valueEur || 0) || (b.deltaEur || 0) - (a.deltaEur || 0);
+        }
+      });
+
+      const maxVal = Math.max(1, ...all.map(p => p.valueEur || 0));
+
+      const renderEvoItem = (p, isUp) => {
+        const pctStr = `${p.deltaPct > 0 ? '+' : ''}${p.deltaPct.toLocaleString('fr-FR')} %`;
+        return `
+          <div class="evo-row">
+            ${p.photo ? `<img class="player-avatar" style="width:38px;height:38px;" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" />` : `<div class="player-avatar" style="width:38px;height:38px;"></div>`}
+            <div class="player-info">
+              <div class="player-name-line">
+                ${p.number ? `<span class="player-num tabular">#${esc(p.number)}</span>` : ''}
+                ${p.historyUrl ? `<a class="mv-link" href="${esc(p.historyUrl)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : `<span>${esc(p.name)}</span>`}
+              </div>
+              <div class="evo-values tabular">
+                ${esc(p.position)} • ${p.previousEur ? formatEur(p.previousEur) : '—'} → <strong>${formatEur(p.valueEur)}</strong>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span class="delta-pill ${isUp ? 'up' : 'down'} tabular">${isUp ? '▲' : '▼'} ${formatEur(p.deltaEur, true)} (${pctStr})</span>
+            </div>
+          </div>
+        `;
+      };
+
+      const groupCounts = {
+        all: all.length,
+        Attaquant: all.filter(p => p.group === 'Attaquant').length,
+        Milieu: all.filter(p => p.group === 'Milieu').length,
+        'Défense': all.filter(p => p.group === 'Défense').length,
+        Gardien: all.filter(p => p.group === 'Gardien').length
+      };
+
+      return `
+        <section class="section-block">
+          <div class="mv-kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-label">Valeur totale effectif</div>
+              <div class="kpi-value tabular">${formatEur(totalVal)}</div>
+              <div class="kpi-sub tabular">${all.length} joueurs • Moy. ${formatEur(avgVal)}</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">Évolution récente nette</div>
+              <div class="kpi-value tabular" style="color:${netDelta >= 0 ? '#047857' : '#B91C1C'};">${formatEur(netDelta, true)}</div>
+              <div class="kpi-sub tabular">${netDelta >= 0 ? '+' : ''}${netPct.replace('.', ',')} % vs valeurs précédentes</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">Dynamique de l’effectif</div>
+              <div class="kpi-value tabular" style="font-size:1.35rem;">
+                <span style="color:#047857;">▲ ${risers.length}</span>
+                <span style="color:#CBD5E1;margin:0 4px;">•</span>
+                <span style="color:#B91C1C;">▼ ${fallers.length}</span>
+                <span style="color:#CBD5E1;margin:0 4px;">•</span>
+                <span style="color:#64748B;">= ${stables.length}</span>
+              </div>
+              <div class="kpi-sub">Hausses / Baisses / Stables</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">Plus forte progression</div>
+              <div class="kpi-value" style="font-size:1.25rem;">${topRiserEur ? esc(topRiserEur.name) : '—'}</div>
+              <div class="kpi-sub tabular">
+                ${topRiserEur ? `<span style="color:#047857;font-weight:700;">${formatEur(topRiserEur.deltaEur, true)}</span>` : ''}
+                ${topRiserPct && topRiserPct.name !== topRiserEur?.name ? `• % : ${esc(topRiserPct.name)} (+${topRiserPct.deltaPct}%)` : ''}
+              </div>
+            </article>
+          </div>
+
+          <div class="boards-grid">
+            <div class="board-card">
+              <div class="board-header">
+                <h2 class="board-title">📈 Hausses récentes</h2>
+                <span class="board-total tabular" style="background:#ECFDF5;color:#047857;">${risers.length} joueurs • ${formatEur(risers.reduce((s,p)=>s+p.deltaEur,0), true)}</span>
+              </div>
+              <div class="rank-list">
+                ${risers.length ? risers.map(p => renderEvoItem(p, true)).join('') : '<div class="empty-state" style="padding:18px;">Aucune hausse récente.</div>'}
+              </div>
+            </div>
+
+            <div class="board-card">
+              <div class="board-header">
+                <h2 class="board-title">📉 Baisses récentes</h2>
+                <span class="board-total tabular" style="background:#FEF2F2;color:#B91C1C;">${fallers.length} joueurs • ${formatEur(fallers.reduce((s,p)=>s+p.deltaEur,0), true)}</span>
+              </div>
+              <div class="rank-list">
+                ${fallers.length ? fallers.map(p => renderEvoItem(p, false)).join('') : '<div class="empty-state" style="padding:18px;">Aucune baisse récente.</div>'}
+              </div>
+            </div>
+          </div>
+
+          <div class="players-toolbar">
+            <div class="pill-group" id="mvGroupPills">
+              <button class="filter-pill ${state.mvGroup === 'all' ? 'active' : ''}" data-mvgroup="all">Tous (${groupCounts.all})</button>
+              <button class="filter-pill ${state.mvGroup === 'Attaquant' ? 'active' : ''}" data-mvgroup="Attaquant">Attaquants (${groupCounts.Attaquant})</button>
+              <button class="filter-pill ${state.mvGroup === 'Milieu' ? 'active' : ''}" data-mvgroup="Milieu">Milieux (${groupCounts.Milieu})</button>
+              <button class="filter-pill ${state.mvGroup === 'Défense' ? 'active' : ''}" data-mvgroup="Défense">Défenseurs (${groupCounts['Défense']})</button>
+              <button class="filter-pill ${state.mvGroup === 'Gardien' ? 'active' : ''}" data-mvgroup="Gardien">Gardiens (${groupCounts.Gardien})</button>
+            </div>
+
+            <div class="filter-tools">
+              <select class="select-input" id="mvTrendSelect" aria-label="Filtrer par tendance">
+                <option value="all" ${state.mvTrend === 'all' ? 'selected' : ''}>Toutes tendances</option>
+                <option value="up" ${state.mvTrend === 'up' ? 'selected' : ''}>En hausse ▲</option>
+                <option value="down" ${state.mvTrend === 'down' ? 'selected' : ''}>En baisse ▼</option>
+                <option value="same" ${state.mvTrend === 'same' ? 'selected' : ''}>Stables</option>
+              </select>
+              <select class="select-input" id="mvSortSelect" aria-label="Trier les joueurs">
+                <option value="value_desc" ${state.mvSort === 'value_desc' ? 'selected' : ''}>Tri : Valeur ↓</option>
+                <option value="delta_desc" ${state.mvSort === 'delta_desc' ? 'selected' : ''}>Tri : Plus forte hausse (€)</option>
+                <option value="pct_desc" ${state.mvSort === 'pct_desc' ? 'selected' : ''}>Tri : Plus forte hausse (%)</option>
+                <option value="delta_asc" ${state.mvSort === 'delta_asc' ? 'selected' : ''}>Tri : Plus forte baisse (€)</option>
+                <option value="age_asc" ${state.mvSort === 'age_asc' ? 'selected' : ''}>Tri : Âge croissant</option>
+                <option value="contract_asc" ${state.mvSort === 'contract_asc' ? 'selected' : ''}>Tri : Fin de contrat</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-wrap">
+              <table class="standings tabular">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Joueur</th>
+                    <th>Poste</th>
+                    <th>Âge</th>
+                    <th>Fin contrat</th>
+                    <th>Précédente</th>
+                    <th style="text-align:right;">Valeur actuelle</th>
+                    <th style="text-align:right;">Évolution récente</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.length ? filtered.map((p, idx) => {
+                    const pctWidth = p.valueEur > 0 ? Math.max(4, Math.round((p.valueEur / maxVal) * 100)) : 0;
+                    let deltaHtml = '<span class="delta-pill same">• Stable</span>';
+                    if (p.trend === 'up') {
+                      deltaHtml = `<span class="delta-pill up">▲ ${formatEur(p.deltaEur, true)} (+${p.deltaPct.toLocaleString('fr-FR')} %)</span>`;
+                    } else if (p.trend === 'down') {
+                      deltaHtml = `<span class="delta-pill down">▼ ${formatEur(p.deltaEur, true)} (${p.deltaPct.toLocaleString('fr-FR')} %)</span>`;
+                    }
+                    return `
+                      <tr>
+                        <td><span class="rank-badge">${idx + 1}</span></td>
+                        <td>
+                          <div class="club-cell">
+                            ${p.photo ? `<img class="player-avatar" style="width:28px;height:28px;" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" />` : ''}
+                            ${p.number ? `<span class="player-num">#${esc(p.number)}</span>` : ''}
+                            ${p.historyUrl ? `<a class="mv-link" href="${esc(p.historyUrl)}" target="_blank" rel="noopener" title="Voir l'historique sur Transfermarkt">${esc(p.name)} ↗</a>` : `<span>${esc(p.name)}</span>`}
+                            ${p.flag ? `<img class="flag-mini" src="${esc(p.flag)}" alt="${esc(p.nationality)}" title="${esc(p.nationality)}" loading="lazy" />` : ''}
+                          </div>
+                        </td>
+                        <td style="color:#64748B;font-size:0.82rem;">${esc(p.position)}</td>
+                        <td>${p.age ? `${p.age} ans` : '—'}</td>
+                        <td style="color:#64748B;font-size:0.82rem;">${esc(p.contract || '—')}</td>
+                        <td style="color:#64748B;">${p.previousEur ? formatEur(p.previousEur) : '—'}</td>
+                        <td style="text-align:right;">
+                          <div class="mv-bar-wrap">
+                            <strong>${formatEur(p.valueEur)}</strong>
+                            ${pctWidth ? `<div class="mv-bar-track"><div class="mv-bar-fill" style="width:${pctWidth}%"></div></div>` : ''}
+                          </div>
+                        </td>
+                        <td style="text-align:right;">${deltaHtml}</td>
+                      </tr>
+                    `;
+                  }).join('') : `<tr><td colspan="8" style="padding:24px;color:#64748B;">Aucun joueur ne correspond à ces filtres.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+            <div class="table-legend">
+              <span>Source : <a href="${esc(state.data.marketValuesSource || 'https://www.transfermarkt.fr/olympique-marseille/kader/verein/244/saison_id/2026/plus/1')}" target="_blank" rel="noopener" style="color:#0088C6;font-weight:600;text-decoration:none;">Transfermarkt — Effectif OM 2026–2027 ↗</a> (cliquez sur un joueur pour ouvrir sa courbe historique complète).</span>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      document.getElementById('updatedAtPill').textContent = `Mis à jour : ${formatUpdatedAt(state.data.updatedAt)}`;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.tab);
+      });
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.comp === state.competition);
+      });
+
+      const isStandings = state.tab === 'standings';
+      const isPlayers = state.tab === 'players';
+      const isValues = state.tab === 'values';
+      document.getElementById('matchTools').style.display = isStandings ? 'none' : 'flex';
+      document.getElementById('venueFilter').style.display = (isPlayers || isValues) ? 'none' : 'inline-block';
+      document.getElementById('competitionRow').style.display = (isStandings || isPlayers || isValues) ? 'none' : 'flex';
+      document.getElementById('outcomeFilter').style.display = (state.tab === 'upcoming' || isPlayers || isValues) ? 'none' : 'inline-block';
+      document.getElementById('searchInput').placeholder = (isPlayers || isValues) ? 'Rechercher un joueur ou poste...' : 'Rechercher un adversaire...';
+
+      const allFilteredNoOutcome = filterMatches(state.data.matches || [], false);
+      const playedMatches = filterMatches((state.data.matches || []).filter(m => m.isPlayed), true);
+      const upcomingMatches = allFilteredNoOutcome.filter(m => !m.isPlayed);
+      const decisiveCount = ((state.data.playerStats && state.data.playerStats.all) || []).filter(p => p.ga > 0).length;
+      const totalSquadEur = (state.data.marketValues || []).reduce((s, p) => s + (p.valueEur || 0), 0);
+
+      document.getElementById('countResults').textContent = playedMatches.length;
+      document.getElementById('countUpcoming').textContent = upcomingMatches.length;
+      document.getElementById('countDecisive').textContent = decisiveCount;
+      document.getElementById('totalSquadValueBadge').textContent = formatEurCompact(totalSquadEur);
+
+      renderSpotlight();
+      renderKPIs();
+
+      const root = document.getElementById('contentRoot');
+
+      if (isStandings) {
+        root.innerHTML = renderStandings();
+        return;
+      }
+
+      if (isValues) {
+        root.innerHTML = renderMarketValuesTab();
+        document.querySelectorAll('#mvGroupPills .filter-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.mvGroup = btn.dataset.mvgroup;
+            render();
+          });
+        });
+        const trendSel = document.getElementById('mvTrendSelect');
+        if (trendSel) {
+          trendSel.addEventListener('change', e => {
+            state.mvTrend = e.target.value;
+            render();
+          });
+        }
+        const sortSel = document.getElementById('mvSortSelect');
+        if (sortSel) {
+          sortSel.addEventListener('change', e => {
+            state.mvSort = e.target.value;
+            render();
+          });
+        }
+        return;
+      }
+
+      if (isPlayers) {
+        root.innerHTML = renderPlayersTab();
+        document.querySelectorAll('#playerCompPills .filter-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.playerComp = btn.dataset.pcomp;
+            render();
+          });
+        });
+        const squadBtn = document.getElementById('toggleSquadBtn');
+        if (squadBtn) {
+          squadBtn.addEventListener('click', () => {
+            state.showAllSquad = !state.showAllSquad;
+            render();
+          });
+        }
+        return;
+      }
+
+      const orderedResults = state.resultsNewestFirst ? [...playedMatches].reverse() : [...playedMatches];
+      const sortLabel = state.resultsNewestFirst ? 'Ordre : Plus récents ↓' : 'Ordre : Chronologique ↑';
+
+      if (state.tab === 'results') {
+        root.innerHTML = `
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title"><span class="section-dot results"></span>Résultats de la saison 2026–2027 (${orderedResults.length})</h2>
+              <button type="button" class="sort-btn" id="toggleSortBtn">${sortLabel}</button>
+            </div>
+            ${renderGroupedByMonth(orderedResults)}
+          </section>
+        `;
+      } else if (state.tab === 'upcoming') {
+        root.innerHTML = `
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title"><span class="section-dot"></span>Calendrier des matchs à venir (${upcomingMatches.length})</h2>
+            </div>
+            ${renderGroupedByMonth(upcomingMatches)}
+          </section>
+        `;
+      } else {
+        root.innerHTML = `
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title"><span class="section-dot"></span>Calendrier des matchs à venir (${upcomingMatches.length})</h2>
+            </div>
+            ${renderGroupedByMonth(upcomingMatches)}
+          </section>
+
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title"><span class="section-dot results"></span>Tous les résultats 2026–2027 (${orderedResults.length})</h2>
+              <button type="button" class="sort-btn" id="toggleSortBtn">${sortLabel}</button>
+            </div>
+            ${renderGroupedByMonth(orderedResults)}
+          </section>
+        `;
+      }
+
+      const sortBtn = document.getElementById('toggleSortBtn');
+      if (sortBtn) {
+        sortBtn.addEventListener('click', () => {
+          state.resultsNewestFirst = !state.resultsNewestFirst;
+          render();
+        });
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        state.competition = pill.dataset.comp;
+        render();
+      });
+    });
+
+    document.getElementById('venueFilter').addEventListener('change', e => {
+      state.venue = e.target.value;
+      render();
+    });
+
+    document.getElementById('outcomeFilter').addEventListener('change', e => {
+      state.outcome = e.target.value;
+      render();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', async () => {
+      if (location.protocol === 'file:') {
+        showToast(
+          'Page ouverte en fichier local (file://) : pour actualiser directement en un clic, lancez start-server.ps1 (puis ouvrez http://localhost:8090) ou exécutez update-data.ps1 dans PowerShell.',
+          'info'
+        );
+        return;
+      }
+
+      const isLocalServer = ['localhost', '127.0.0.1'].includes(location.hostname);
+      const btn = document.getElementById('refreshBtn');
+      const icon = document.getElementById('refreshIcon');
+      const label = document.getElementById('refreshLabel');
+      btn.disabled = true;
+      icon.classList.add('spinning');
+      label.textContent = isLocalServer ? 'Récupération depuis lephoceen.fr…' : 'Rechargement des données…';
+
+      try {
+        const endpoint = isLocalServer ? '/api/refresh' : `data.json?t=${Date.now()}`;
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const fresh = await res.json();
+        if (fresh.error) throw new Error(fresh.error);
+        state.data = fresh;
+        render();
+        const msg = isLocalServer
+          ? `Données mises à jour en direct (${fresh.matches.length} matchs).`
+          : `Dernières données rechargées (mise à jour automatique toutes les 6h via GitHub Actions — ${fresh.matches.length} matchs).`;
+        showToast(msg, 'success');
+      } catch (err) {
+        showToast(`Erreur lors de l'actualisation : ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        icon.classList.remove('spinning');
+        label.textContent = 'Actualiser depuis lephoceen.fr';
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
