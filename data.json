@@ -4,7 +4,7 @@
   "standingsSource": "https://www.lephoceen.fr/classement/ligue-1",
   "playersSource": "https://www.transfermarkt.fr/olympique-marseille/leistungsdaten/verein/244/plus/1?reldata=%262026",
   "marketValuesSource": "https://www.transfermarkt.fr/olympique-marseille/kader/verein/244/saison_id/2026/plus/1",
-  "updatedAt": "2026-12-17T17:44:37.596Z",
+  "updatedAt": "2026-12-17T21:46:12.832Z",
   "matches": [
     {
       "month": "2026-07",
@@ -1154,7 +1154,7 @@
       "club": "OM",
       "logo": "https://static.lephoceen.net/images/team/logo/1.png",
       "isOM": true,
-      "points": 27,
+      "points": 26,
       "played": 14,
       "won": 9,
       "drawn": 0,
