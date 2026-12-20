@@ -4,7 +4,7 @@ window.OM_SEASON_DATA = {
   "standingsSource": "https://www.lephoceen.fr/classement/ligue-1",
   "playersSource": "https://www.transfermarkt.fr/olympique-marseille/leistungsdaten/verein/244/plus/1?reldata=%262026",
   "marketValuesSource": "https://www.transfermarkt.fr/olympique-marseille/kader/verein/244/saison_id/2026/plus/1",
-  "updatedAt": "2026-12-20T11:37:34.718Z",
+  "updatedAt": "2026-12-20T16:48:37.082Z",
   "matches": [
     {
       "month": "2026-07",
@@ -621,11 +621,11 @@ window.OM_SEASON_DATA = {
       "homeLogo": "https://static.lephoceen.net/images/team/logo/521.png",
       "awayLogo": "https://static.lephoceen.net/images/team/logo/1.png",
       "isHomeOM": false,
-      "score": "À venir",
-      "homeScore": null,
-      "awayScore": null,
-      "isPlayed": false,
-      "omResult": "upcoming"
+      "score": "0 - 5",
+      "homeScore": 0,
+      "awayScore": 5,
+      "isPlayed": true,
+      "omResult": "win"
     },
     {
       "month": "2027-01",
